@@ -1,0 +1,29 @@
+import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
+import connectDB from "./config/db.js";
+import employeeRoutes from "./routes/employeeRoutes.js";
+import holidayRoutes from "./routes/holidayRoutes.js";
+import leaveRoutes from "./routes/leaveRoutes.js";
+import notificationRoutes from "./routes/notificationRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
+
+dotenv.config();
+
+connectDB();
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+app.use("/api/leaves", leaveRoutes);
+app.use("/api/employees", employeeRoutes);
+app.use("/api/holidays", holidayRoutes);
+app.use("/api/notifications", notificationRoutes);
+app.use("/api/auth", authRoutes);
+app.get("/", (req, res) => {
+  res.send("Backend running successfully");
+});
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
+});
